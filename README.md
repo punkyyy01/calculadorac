@@ -80,6 +80,15 @@ electron/      Proceso principal y preload
 src/           Interfaz React, hooks, componentes y estilos
 ```
 
+## Documentación del proyecto
+
+- [Guía de contribución](CONTRIBUTING.md)
+- [Código de conducta](CODE_OF_CONDUCT.md)
+- [Seguridad](SECURITY.md)
+- [Plantilla de pull request](.github/PULL_REQUEST_TEMPLATE.md)
+- [Plantilla de reporte de error](.github/ISSUE_TEMPLATE/bug_report.md)
+- [Plantilla de solicitud de mejora](.github/ISSUE_TEMPLATE/feature_request.md)
+
 ## Licencia
 
 Este proyecto está bajo la licencia MIT. Revisa el archivo `LICENSE` para el texto completo.
