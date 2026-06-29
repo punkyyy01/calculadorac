@@ -1,0 +1,49 @@
+:root {
+  --bg-app:        #111827;
+  --bg-display:    #0d1520;
+  --bg-panel:      #1f2937;
+  --bg-panel-alt:  #1a2235;
+
+  --btn-number:    #1f2937;
+  --btn-operator:  #2d3a4f;
+  --btn-function:  #172033;
+  --btn-memory:    #1a2a42;
+  --btn-equals:    #f59e0b;
+  --btn-equals-hover: #fbbf24;
+  --btn-danger:    #dc2626;
+  --btn-active-bg: #374151;
+
+  --text-primary:    #f9fafb;
+  --text-secondary:  #9ca3af;
+  --text-expression: #6b7280;
+  --text-accent:     #f59e0b;
+  --text-equals:     #111827;
+  --text-error:      #ef4444;
+
+  --border-subtle:   #1f2937;
+  --border-active:   #374151;
+
+  --radius-btn:  10px;
+  --radius-app:  12px;
+
+  --t-fast:   80ms ease;
+  --t-normal: 150ms ease;
+}
+
+[data-theme='light'] {
+  --bg-app:        #f3f4f6;
+  --bg-display:    #e5e7eb;
+  --bg-panel:      #ffffff;
+  --bg-panel-alt:  #f9fafb;
+  --btn-number:    #ffffff;
+  --btn-operator:  #e5e7eb;
+  --btn-function:  #dbeafe;
+  --btn-memory:    #eff6ff;
+  --btn-equals:    #f59e0b;
+  --btn-active-bg: #d1d5db;
+  --text-primary:    #111827;
+  --text-secondary:  #374151;
+  --text-expression: #6b7280;
+  --border-subtle:   #e5e7eb;
+  --border-active:   #d1d5db;
+}
