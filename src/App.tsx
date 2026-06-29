@@ -49,12 +49,12 @@ export default function App() {
       if (mode !== 'scientific') return
 
       const k = e.key
-      if (k >= '0' && k <= '9') { calc.pressDigit(k); return }
-      if (k === '+' || k === '-' || k === '*' || k === '/') { calc.pressOperator(k); return }
-      if (k === 'Enter' || k === '=') { calc.pressEquals(); return }
-      if (k === 'Backspace') { calc.pressBackspace(); return }
-      if (k === 'Escape') { calc.pressAC(); return }
-      if (k === '.') { calc.pressDecimal(); return }
+      if (k >= '0' && k <= '9') { e.preventDefault(); calc.pressDigit(k); return }
+      if (k === '+' || k === '-' || k === '*' || k === '/') { e.preventDefault(); calc.pressOperator(k); return }
+      if (k === 'Enter' || k === '=') { e.preventDefault(); calc.pressEquals(); return }
+      if (k === 'Backspace') { e.preventDefault(); calc.pressBackspace(); return }
+      if (k === 'Escape') { e.preventDefault(); calc.pressAC(); return }
+      if (k === '.') { e.preventDefault(); calc.pressDecimal(); return }
       if (k === 's') { calc.pressAppend('sin('); return }
       if (k === 'c') { calc.pressAppend('cos('); return }
       if (k === 't') { calc.pressAppend('tan('); return }
@@ -75,9 +75,17 @@ export default function App() {
     if (entry.mode === 'scientific') {
       setMode('scientific')
       calc.restore(entry.expression, entry.result)
+    } else if (entry.mode === 'programmer') {
+      setMode('programmer')
+      try {
+        const parsed = BigInt(entry.result)
+        prog.restore(parsed)
+      } catch {}
+    } else if (entry.mode === 'conversion') {
+      setMode('conversion')
     }
     setIsHistoryOpen(false)
-  }, [calc])
+  }, [calc, prog])
 
   // scientific display string
   const displayValue = calc.state.isError

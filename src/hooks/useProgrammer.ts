@@ -27,6 +27,7 @@ type PAction =
   | { type: 'CLEAR' }
   | { type: 'BASE'; base: Base }
   | { type: 'WORD_SIZE'; size: WordSize }
+  | { type: 'RESTORE'; value: bigint }
 
 function reducer(state: ProgrammerState, action: PAction): ProgrammerState {
   switch (action.type) {
@@ -63,6 +64,8 @@ function reducer(state: ProgrammerState, action: PAction): ProgrammerState {
       return { ...state, base: action.base }
     case 'WORD_SIZE':
       return { ...state, wordSize: action.size, value: mask(state.value, action.size) }
+    case 'RESTORE':
+      return { ...state, value: mask(action.value, state.wordSize), pendingOp: null, operand: null }
     default:
       return state
   }
@@ -95,6 +98,7 @@ export function useProgrammer() {
     pressOp: useCallback((op: string) => dispatch({ type: 'OP', op }), []),
     pressEquals: useCallback(() => dispatch({ type: 'EQUALS' }), []),
     pressClear: useCallback(() => dispatch({ type: 'CLEAR' }), []),
+    restore: useCallback((value: bigint) => dispatch({ type: 'RESTORE', value }), []),
     setBase: useCallback((base: Base) => dispatch({ type: 'BASE', base }), []),
     setWordSize: useCallback((size: WordSize) => dispatch({ type: 'WORD_SIZE', size }), []),
     display: {

@@ -192,7 +192,14 @@ export function useCalculator(onHistoryAdd: (e: HistoryEntry) => void) {
   const getCurrentValue = (): number => {
     try {
       if (!state.expression) return 0
-      const result = math.evaluate(state.expression, buildScope(state.angleUnit))
+      const balanced = balanceParens(state.expression)
+      const prepared = prepExpr(balanced, state.angleUnit)
+      let finalExpr = prepared
+      if (state.angleUnit === 'DEG') {
+        const extra = (finalExpr.match(/degToRad\(/g) || []).length
+        finalExpr = finalExpr + ')'.repeat(extra)
+      }
+      const result = math.evaluate(finalExpr, buildScope(state.angleUnit))
       return typeof result === 'number' ? result : 0
     } catch { return 0 }
   }

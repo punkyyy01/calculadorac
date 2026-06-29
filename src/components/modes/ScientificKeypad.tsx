@@ -73,7 +73,7 @@ export default function ScientificKeypad({
       <Button label="⌫" variant="danger" onClick={onBackspace} />
 
       {/* Row 6: %, ÷, ×, − */}
-      <Button label="%" variant="operator" onClick={() => onAppend('%')} />
+      <Button label="%" variant="operator" onClick={() => onAppend('/100')} />
       <Button label="÷" variant="operator" onClick={() => onOperator('/')} />
       <Button label="×" variant="operator" onClick={() => onOperator('*')} />
       <Button label="−" variant="operator" onClick={() => onOperator('-')} />
